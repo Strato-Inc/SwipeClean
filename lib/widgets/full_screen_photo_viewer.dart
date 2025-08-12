@@ -12,7 +12,7 @@ class FullScreenPhotoViewer extends StatelessWidget {
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: Center(
         child: InteractiveViewer(
@@ -22,7 +22,7 @@ class FullScreenPhotoViewer extends StatelessWidget {
               if (snapshot.hasData) {
                 return snapshot.data!;
               }
-              return CircularProgressIndicator(color: Colors.white);
+              return const CircularProgressIndicator(color: Colors.white);
             },
           ),
         ),
@@ -40,11 +40,11 @@ class FullScreenPhotoViewer extends StatelessWidget {
       print('Error: $e');
     }
     
-    final thumbnail = await photo.thumbnailDataWithSize(ThumbnailSize(1920, 1920));
+    final thumbnail = await photo.thumbnailDataWithSize(const ThumbnailSize(1920, 1920));
     if (thumbnail != null) {
       return Image.memory(thumbnail, fit: BoxFit.contain);
     }
     
-    return Icon(Icons.broken_image, color: Colors.white, size: 100);
+    return const Icon(Icons.broken_image, color: Colors.white, size: 100);
   }
 }

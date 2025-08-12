@@ -81,21 +81,21 @@ class _SplashScreenState extends State<SplashScreen>
     _logoOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _mainController,
-        curve: Interval(0.1, 0.6, curve: Curves.easeOut),
+        curve: const Interval(0.1, 0.6, curve: Curves.easeOut),
       ),
     );
 
     _textOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _mainController,
-        curve: Interval(0.4, 0.9, curve: Curves.easeOut),
+        curve: const Interval(0.4, 0.9, curve: Curves.easeOut),
       ),
     );
 
     _textSlide = Tween<double>(begin: 50.0, end: 0.0).animate(
       CurvedAnimation(
         parent: _mainController,
-        curve: Interval(0.4, 0.9, curve: Curves.easeOutCubic),
+        curve: const Interval(0.4, 0.9, curve: Curves.easeOutCubic),
       ),
     );
 
@@ -111,7 +111,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _requestPermissions() async {
-    await Future.delayed(Duration(milliseconds: 3500));
+    await Future.delayed(const Duration(milliseconds: 3500));
     
     final status = await Permission.photos.request();
     
@@ -122,7 +122,7 @@ class _SplashScreenState extends State<SplashScreen>
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             return SlideTransition(
               position: Tween<Offset>(
-                begin: Offset(1.0, 0.0),
+                begin: const Offset(1.0, 0.0),
                 end: Offset.zero,
               ).animate(CurvedAnimation(
                 parent: animation,
@@ -131,7 +131,7 @@ class _SplashScreenState extends State<SplashScreen>
               child: FadeTransition(opacity: animation, child: child),
             );
           },
-          transitionDuration: Duration(milliseconds: 800),
+          transitionDuration: const Duration(milliseconds: 800),
         ),
       );
     } else {
@@ -149,7 +149,7 @@ class _SplashScreenState extends State<SplashScreen>
         child: Dialog(
           backgroundColor: Colors.transparent,
           child: Container(
-            padding: EdgeInsets.all(28),
+            padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(24),
@@ -157,7 +157,7 @@ class _SplashScreenState extends State<SplashScreen>
                 BoxShadow(
                   color: Colors.black.withOpacity(0.3),
                   blurRadius: 30,
-                  offset: Offset(0, 20),
+                  offset: const Offset(0, 20),
                 ),
               ],
             ),
@@ -167,20 +167,20 @@ class _SplashScreenState extends State<SplashScreen>
                 Container(
                   width: 60,
                   height: 60,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       colors: [Color(0xFF667eea), Color(0xFF764ba2)],
                     ),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.photo_library_outlined,
                     color: Colors.white,
                     size: 28,
                   ),
                 ),
-                SizedBox(height: 24),
-                Text(
+                const SizedBox(height: 24),
+                const Text(
                   'Photo Access Required',
                   style: TextStyle(
                     fontSize: 22,

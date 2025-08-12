@@ -11,11 +11,11 @@ class SwipeableCard extends StatefulWidget {
   final VoidCallback onSwipeRight;
 
   const SwipeableCard({
-    Key? key,
+    super.key,
     required this.photo,
     required this.onSwipeLeft,
     required this.onSwipeRight,
-  }) : super(key: key);
+  });
 
   @override
   _SwipeableCardState createState() => _SwipeableCardState();
@@ -30,13 +30,13 @@ class _SwipeableCardState extends State<SwipeableCard>
 
   Offset _dragOffset = Offset.zero;
   bool _isDragging = false;
-  double _swipeThreshold = 100.0;
+  final double _swipeThreshold = 100.0;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 300),
       vsync: this,
     );
 
@@ -213,7 +213,7 @@ class _SwipeableCardState extends State<SwipeableCard>
               angle: rotation,
               child: Transform.scale(
                 scale: scale,
-                child: Container(
+                child: SizedBox(
                   width: cardWidth,
                   height: cardHeight,
                   child: Card(
@@ -246,7 +246,7 @@ class _SwipeableCardState extends State<SwipeableCard>
                                 }
                                 return Container(
                                   color: Colors.grey[300],
-                                  child: Center(
+                                  child: const Center(
                                     child: CircularProgressIndicator(),
                                   ),
                                 );
@@ -281,7 +281,7 @@ class _SwipeableCardState extends State<SwipeableCard>
                                   ],
                                 ),
                               ),
-                              padding: EdgeInsets.all(16),
+                              padding: const EdgeInsets.all(16),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisSize: MainAxisSize.min,
@@ -292,7 +292,7 @@ class _SwipeableCardState extends State<SwipeableCard>
                                       if (snapshot.hasData) {
                                         return Text(
                                           snapshot.data!,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500,
@@ -330,7 +330,7 @@ class _SwipeableCardState extends State<SwipeableCard>
       } else {
         // Fallback to thumbnail
         final thumbnail = await widget.photo.thumbnailDataWithSize(
-          ThumbnailSize(800, 800),
+          const ThumbnailSize(800, 800),
         );
         if (thumbnail != null) {
           return Image.memory(
@@ -354,7 +354,7 @@ class _SwipeableCardState extends State<SwipeableCard>
               size: 64,
               color: Colors.grey[600],
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Text(
               'Unable to load image',
               style: TextStyle(
